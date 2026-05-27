@@ -96,7 +96,7 @@ Updates a ticket after the agent delivers a response. Tracks whether the respons
   "agent_response": "I'm looking into that for you.",
   "status": "in_progress",
   "priority": "P2",
-  "is_vague": true,
+  "is_vague": "true",
   "caller_name": "Sarah Connor",
   "phone_number": "+14151234567",
   "reason": "Agent could not resolve login issue after 3 attempts"
@@ -104,9 +104,10 @@ Updates a ticket after the agent delivers a response. Tracks whether the respons
 ```
 
 **Logic:**
-- `is_vague: true` → increments `vague_count` by 1 (capped at 3)
-- `is_vague: false` → resets `vague_count` to 0
-- When `vague_count` reaches 3 → inserts a row into `office_hours`
+- `is_vague` is a **string** `"true"` or `"false"` — set by the LLM based on whether its response directly addressed the issue
+- `is_vague: "true"` → Flask increments `vague_count` by 1 (capped at 3)
+- `is_vague: "false"` → Flask resets `vague_count` to 0
+- When `vague_count` reaches 3 → Flask inserts a row into `office_hours` and triggers escalation
 
 ---
 
@@ -234,6 +235,8 @@ In the Retell dashboard, navigate to your agent's tool configuration and add thr
 | `create-ticket` | `https://<your-ngrok-id>.ngrok-free.app/create-ticket` |
 | `update-ticket` | `https://<your-ngrok-id>.ngrok-free.app/update-ticket` |
 | `lookup-customer` | `https://<your-ngrok-id>.ngrok-free.app/lookup-customer` |
+| `log-caller` | `https://<your-ngrok-id>.ngrok-free.app/log-caller` |
+| `book-appointment` | `https://<your-ngrok-id>.ngrok-free.app/book-appointment` |
 
 For each tool, define the input parameters to match the request bodies documented above.
 
